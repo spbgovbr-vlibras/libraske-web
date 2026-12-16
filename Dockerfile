@@ -27,6 +27,8 @@ COPY --from=build /app/build /usr/share/nginx/html
 COPY gen-config.sh /usr/local/bin/gen-config.sh
 RUN chmod +x /usr/local/bin/gen-config.sh
 
+USER nginx
+
 ENV CONFIG_PATH=/usr/share/nginx/html/config.js
 
 EXPOSE 80
