@@ -4,5 +4,5 @@ variables:
   ARGO_ENV: vlibras
 include:
   - project: 'sgd/pipeline-template'
-    ref: main
+    ref: fix/security
     file: '/Default-App-Pipeline-VLibras.gitlab-ci.yml'
