@@ -14,6 +14,9 @@ RUN yarn build
 # ---------- Runtime stage ----------
 FROM nginx:1.29-alpine3.23-perl
 
+# Atualiza pacotes do SO para corrigir CVEs de sistema no runtime
+RUN apk update && apk upgrade --no-cache
+
 # Copia sua configuração
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
