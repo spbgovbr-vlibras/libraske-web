@@ -12,7 +12,7 @@ COPY . .
 RUN yarn build
 
 # ---------- Runtime stage ----------
-FROM nginx:mainline-alpine-perl
+FROM nginx:1.29-alpine3.23-perl
 
 # Atualiza pacotes do SO para corrigir CVEs de sistema no runtime
 RUN apk update && apk upgrade --no-cache
