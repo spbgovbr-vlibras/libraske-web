@@ -12,7 +12,7 @@ COPY . .
 RUN yarn build
 
 # ---------- Runtime stage ----------
-FROM nginx:1.29-alpine3.23-perl
+FROM nginx:mainline-alpine-perl
 
 # Atualiza pacotes do SO para corrigir CVEs de sistema no runtime
 RUN apk update && apk upgrade --no-cache
@@ -26,8 +26,6 @@ COPY --from=build /app/build /usr/share/nginx/html
 # Copia script de geração de config
 COPY gen-config.sh /usr/local/bin/gen-config.sh
 RUN chmod +x /usr/local/bin/gen-config.sh
-
-USER nginx
 
 ENV CONFIG_PATH=/usr/share/nginx/html/config.js
 
