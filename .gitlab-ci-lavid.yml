@@ -4,5 +4,5 @@ variables:
 
 include:
   - project: 'vlibras2019/DevOps'
-    ref: fix/security
+    ref: main
     file: '/Default-App-Pipeline-VLibras.gitlab-ci.yml'
