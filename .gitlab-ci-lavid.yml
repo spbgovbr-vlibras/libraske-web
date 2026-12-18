@@ -7,6 +7,7 @@ variables:
   ARG_REACT_APP_LOGOUT_URI: https://libraske.vlibras.gov.br/
   ARG_REACT_APP_API_URL: https://api-libraske-dth.vlibras.lavid.ufpb.br
   ARG_REACT_APP_API_REDIRECT_URI: https://front-libraske-dth.vlibras.lavid.ufpb.br/authorize
+  ARG_UNITY_BUILD: lavid
 
 include:
   - project: 'vlibras2019/DevOps'

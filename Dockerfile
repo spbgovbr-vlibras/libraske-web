@@ -17,6 +17,11 @@ ARG REACT_APP_REDIRECT_URI
 ARG REACT_APP_LOGOUT_URI
 ARG REACT_APP_API_URL
 ARG REACT_APP_API_REDIRECT_URI
+
+# Ambiente LAVID: troca o player Unity pelo build com a API LAVID (commit d9f2dac1).
+# Só ativo com ARG_UNITY_BUILD=lavid no CI; demais ambientes mantêm public/unity.
+ARG UNITY_BUILD
+RUN if [ "$UNITY_BUILD" = "lavid" ]; then cp unity-lavid/* public/unity/; fi
 RUN yarn build
 
 # ---------- Runtime stage ----------
