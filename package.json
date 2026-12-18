@@ -65,6 +65,7 @@
     "**/@tootallnate/once": "^2.0.1",
     "**/resolve-url-loader/postcss": "^8.5.23",
     "**/css-what": "^8.1.0",
-    "**/@svgr/plugin-svgo/svgo": "^2.8.4"
+    "**/@svgr/plugin-svgo/svgo": "^2.8.4",
+    "**/webpack-dev-server/webpack-dev-middleware": "^7.4.6"
   }
 }
