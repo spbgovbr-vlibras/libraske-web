@@ -5,10 +5,13 @@ WORKDIR /app
 
 # Copia apenas manifests para aproveitar cache
 COPY package.json yarn.lock ./
-RUN yarn install
+RUN yarn install --frozen-lockfile
 
 # Copia o restante do código
 COPY . .
+
+# Não publica source maps (.map) com o código-fonte
+ENV GENERATE_SOURCEMAP=false
 
 # Variáveis REACT_APP_* embutidas no build (vindas de ARG_* no CI)
 ARG REACT_APP_LOGIN_UNICO

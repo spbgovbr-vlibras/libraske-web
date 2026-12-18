@@ -63,7 +63,6 @@ const Access = () => {
           let data = {
             name: response.data.name,
             email: response.data.email,
-            cpf: response.data.cpf,
             access_token: response.data.accessToken,
             refresh_token: response.data.refreshToken,
             is_guest: response.data.isGuest,
