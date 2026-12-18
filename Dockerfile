@@ -15,7 +15,8 @@ RUN yarn build
 FROM nginx:mainline-alpine-perl
 
 # Atualiza pacotes do SO para corrigir CVEs de sistema no runtime
-RUN apk update && apk upgrade --no-cache
+RUN apk update && apk upgrade --no-cache \
+    && apk add --no-cache "busybox>=1.37.0-r35" "busybox-binsh>=1.37.0-r35" "ssl_client>=1.37.0-r35"
 
 # Copia sua configuração
 COPY nginx.conf /etc/nginx/conf.d/default.conf
