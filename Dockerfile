@@ -9,6 +9,14 @@ RUN yarn install
 
 # Copia o restante do código
 COPY . .
+
+# Variáveis REACT_APP_* embutidas no build (vindas de ARG_* no CI)
+ARG REACT_APP_LOGIN_UNICO
+ARG REACT_APP_CLIENT_ID
+ARG REACT_APP_REDIRECT_URI
+ARG REACT_APP_LOGOUT_URI
+ARG REACT_APP_API_URL
+ARG REACT_APP_API_REDIRECT_URI
 RUN yarn build
 
 # ---------- Runtime stage ----------
