@@ -1,11 +1,12 @@
 import "./styles.css";
 import ReactPlayer from "react-player";
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import Unity, { UnityContext } from "react-unity-webgl";
 import { isBrowser, isMobile } from "react-device-detect";
 import { config } from "../../config";
+import { storeAuth } from "../../store/modules/auth/actions";
 
 import IncompatibilidadeAlerta from "../../assets/videos/game/alerta_incompatibilidade.mp4";
 import { toast } from "react-toastify";
@@ -18,6 +19,7 @@ import { toast } from "react-toastify";
  */
 const Game = () => {
   const auth = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   let history = useHistory();
 
   const [logoutHover, setlogoutHover] = useState(false);
@@ -64,6 +66,8 @@ const Game = () => {
    */
   const logout = () => {
     sessionStorage.clear();
+    // Limpa também o estado em memória (tokens), não só o sessionStorage
+    dispatch(storeAuth({ name: null, email: null, access_token: null, refresh_token: null, is_guest: null }));
 
     if (!auth.is_guest) {
       window.open(
