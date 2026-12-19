@@ -46,6 +46,14 @@ RUN chmod +x /usr/local/bin/gen-config.sh
 
 ENV CONFIG_PATH=/usr/share/nginx/html/config.js
 
+RUN apk add --no-cache libcap-setcap \
+    && setcap cap_net_bind_service=+ep /usr/sbin/nginx \
+    && apk del --no-cache libcap-setcap \
+    && touch /run/nginx.pid "$CONFIG_PATH" \
+    && chown -R nginx:nginx /var/cache/nginx /run/nginx.pid "$CONFIG_PATH"
+
+USER nginx
+
 EXPOSE 80
 
 ENTRYPOINT ["gen-config.sh"]
