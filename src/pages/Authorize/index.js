@@ -19,7 +19,7 @@ const Authorize = () => {
    * Código de autorização extraído da URL após redirecionamento do Login Único com sucesso.
    * @constant Authorize/authorization
    */
-  const code = window.location.search.replace("?code=", "");
+  const code = new URLSearchParams(window.location.search).get("code");
 
   /**
    * Dados da requisição de autenticação enviados no login para a API Libraskê.
@@ -49,7 +49,6 @@ const Authorize = () => {
         let data = {
           name: response.data.name,
           email: response.data.email,
-          cpf: response.data.cpf,
           access_token: response.data.accessToken,
           refresh_token: response.data.refreshToken,
           is_guest: response.data.isGuest,

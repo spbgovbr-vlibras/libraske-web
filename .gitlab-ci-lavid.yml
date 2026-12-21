@@ -1,25 +1,15 @@
-
-workflow:
-  rules:
-    - if: '$CI_COMMIT_REF_NAME == "dev"'
-    # - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - when: never
-
 variables:
   APP_NAME: libraskefront
   APP_URL: front-libraske-dth.vlibras.lavid.ufpb.br
+  ARG_REACT_APP_LOGIN_UNICO: https://sso.acesso.gov.br
+  ARG_REACT_APP_CLIENT_ID: libraske.vlibras.gov.br
+  ARG_REACT_APP_REDIRECT_URI: http://libraske.vlibras.gov.br/authorize
+  ARG_REACT_APP_LOGOUT_URI: https://libraske.vlibras.gov.br/
+  ARG_REACT_APP_API_URL: https://api-libraske-dth.vlibras.lavid.ufpb.br
+  ARG_REACT_APP_API_REDIRECT_URI: https://front-libraske-dth.vlibras.lavid.ufpb.br/authorize
+  ARG_UNITY_BUILD: lavid
 
 include:
   - project: 'vlibras2019/DevOps'
     ref: main
     file: '/Default-App-Pipeline-VLibras.gitlab-ci.yml'
-
-# Sobrescrevendo o bloco "artifacts" do job container-build herdado
-container-build:
-  artifacts:
-    name: "${CI_JOB_NAME}-${CI_COMMIT_SHORT_SHA}"
-    reports:
-      dotenv: build*.env
-    paths:
-      - build*.env  # ❌ removendo oci-export*/ para teste
-    expire_in: 1 hour
