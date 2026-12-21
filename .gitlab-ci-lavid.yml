@@ -11,5 +11,5 @@ variables:
 
 include:
   - project: 'vlibras2019/DevOps'
-    ref: fix/preflight
+    ref: main
     file: '/Default-App-Pipeline-VLibras.gitlab-ci.yml'
